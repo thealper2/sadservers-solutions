@@ -1,0 +1,10 @@
+1 - sudo systemctl status bratislava-db
+2 - sudo journalctl -u bratislava-db -n 50 --no-pager
+3 - sudo ls -la /srv/bratislava/pgdata/postmaster.pid
+4 - sudo cat /srv/bratislava/pgdata/postmaster.pid
+5 - sudo rm -f /srv/bratislava/pgdata/postmaster.pid
+6 - sudo systemctl reset-failed bratislava-db
+7 - sudo systemctl start bratislava-db
+8 - sudo systemctl status bratislava-db --no-pager
+9 - sudo -u postgres psql -d bratislava -tAc "SELECT message FROM greeting"
+10 - sudo /home/admin/agent/check.sh
