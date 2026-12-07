@@ -1,0 +1,8 @@
+1 - cd /home/admin/certs
+2 - for f in *.pem; do
+  openssl x509 -in "$f" -noout -enddate >/dev/null 2>&1 || continue
+  if ! openssl x509 -in "$f" -noout -checkend 2592000 >/dev/null 2>&1; then
+    echo "$f" >> /home/admin/expiring.txt
+  fi
+done
+3 - /home/admin/agent/check.sh
