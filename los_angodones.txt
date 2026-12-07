@@ -1,0 +1,10 @@
+1 - sudo docker ps
+2 - sudo docker exec app env | grep -i redis
+3 - sudo docker exec app sh -c 'getent hosts redis; nc -zv redis 6379'
+4 - sudo docker inspect --format '{{.Name}} -> {{range $k,$v := .NetworkSettings.Networks}}{{$k}} {{end}}' app redis
+5 - sudo docker network create algodones-net
+6 - sudo docker network connect algodones-net app
+7 - sudo docker network connect algodones-net redis
+8 - sudo docker exec app sh -c 'getent hosts redis; nc -zv redis 6379'
+9 - curl -s http://127.0.0.1
+10 - /home/agent/check.sh
